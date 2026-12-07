@@ -33,7 +33,7 @@ async function bootstrap() {
     }),
   );
 
-  const port = process.env.PORT || 3000;
+  const port = Number(process.env.PORT) || 3000;
   // Bind to 0.0.0.0 so platforms like Render can detect the open port.
   await app.listen(port, '0.0.0.0');
   console.log(`AGDNBC API running on port ${port} (/api)`);

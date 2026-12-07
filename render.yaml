@@ -12,7 +12,6 @@ services:
     rootDir: agdnbc-backend
     buildCommand: npm install && npm run build
     startCommand: npm run start:prod
-    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: DATABASE_URL
