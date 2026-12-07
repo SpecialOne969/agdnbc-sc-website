@@ -1,0 +1,31 @@
+# Render Blueprint — deploys the AGDNBC NestJS backend on the FREE tier.
+#
+# Setup: Render Dashboard → New → Blueprint → connect this GitHub repo.
+# Render reads this file and creates the service. Then fill in the secret
+# values (marked `sync: false`) — copy them from your Railway service's
+# Variables tab so everything matches (especially JWT_SECRET and DATABASE_URL).
+services:
+  - type: web
+    name: agdnbc-backend
+    runtime: node
+    plan: free
+    rootDir: agdnbc-backend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: FRONTEND_URL
+        value: https://www.satellite-agdnbc.com
